@@ -1,0 +1,9 @@
+
+# Archivos privados y generados
+**/application.properties
+**/application-example.properties
+**/.env
+**/target/
+**/node_modules/
+**/dist/
+**/*.log

@@ -1,22 +1,41 @@
-AeroMaint
+﻿# AeroMaint
 
-AeroMaint es un sistema de gestión de mantenimiento aeronáutico desarrollado como proyecto académico del programa de Análisis y Desarrollo de Software del SENA.
+Sistema de gestión de mantenimiento aeronáutico desarrollado como proyecto académico del programa Análisis y Desarrollo de Software del SENA.
 
-Descripción
+## Tecnologías
 
-El proyecto busca facilitar la gestión y seguimiento de aeronaves, componentes, técnicos y actividades relacionadas con el mantenimiento aeronáutico.
+- Backend: Java 21 y Spring Boot 3.5.6.
+- Frontend: React 19 y Vite.
+- Base de datos: MySQL 8.4.
+- API: REST.
+- Control de versiones: Git y GitHub.
 
-Tecnologías utilizadas
-HTML
-CSS
-JavaScript
-React
-MySQL
-Git
-Estructura del proyecto
-Documentacion: documentos técnicos relacionados con el proyecto.
-Evidencias: evidencias y entregables del desarrollo.
-Base_de_Datos: archivos relacionados con la base de datos MySQL.
-Control de versiones
+## Módulos
 
-El proyecto utiliza Git para realizar el control de versiones y registrar los cambios realizados durante el desarrollo de AeroMaint.
+- Dashboard.
+- Gestión de aeronaves.
+- Gestión de componentes.
+- Órdenes de mantenimiento.
+- Registro de mantenimientos.
+- Gestión de técnicos.
+
+## Estructura
+
+- `backend/`: API REST desarrollada con Spring Boot.
+- `frontend/`: interfaz web desarrollada con React.
+- `Documentacion/`: arquitectura, diagramas, endpoints y plan de pruebas.
+- `Base de datos/`: archivos SQL.
+- `Evidencias/`: evidencias de desarrollo.
+
+## Ejecución local
+
+### Backend
+
+Configurar las variables de entorno de conexión a MySQL y ejecutar:
+
+```bash
+cd backend
+mvn spring-boot:run
+cd frontend
+npm install
+npm run dev

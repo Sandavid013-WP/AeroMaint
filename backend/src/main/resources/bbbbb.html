@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración Machine Learning</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #101827;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        .contenedor {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #60a5fa;
+        }
+
+        .panel {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        .explicacion {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .dato {
+            background: #334155;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .resultado {
+            text-align: center;
+            padding: 20px;
+            background: #0f172a;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .fruta {
+            font-size: 65px;
+        }
+
+        .destacado {
+            color: #4ade80;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabla th, .tabla td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #475569;
+        }
+
+        .tabla th {
+            color: #93c5fd;
+        }
+
+        .paso {
+            padding: 12px;
+            background: #334155;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Machine Learning</h1>
+    <p class="explicacion">
+        Demostración interactiva de aprendizaje automático
+        mediante el algoritmo K-Nearest Neighbors (KNN).
+    </p>
+
+    <section class="panel">
+        <h2>1. Datos de entrenamiento</h2>
+
+        <p class="explicacion">
+            El modelo comienza aprendiendo de ejemplos que ya
+            conocemos. Cada fruta tiene un peso, un color y una
+            clasificación.
+        </p>
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Fruta</th>
+                    <th>Peso</th>
+                    <th>Color</th>
+                    <th>Clasificación</th>
+                </tr>
+            </thead>
+            <tbody id="tablaDatos"></tbody>
+        </table>
+
+        <button onclick="entrenarModelo()">
+            Entrenar modelo
+        </button>
+
+        <p id="estadoModelo" class="explicacion">
+            El modelo todavía no ha sido entrenado.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>2. Probar una fruta nueva</h2>
+
+        <p class="explicacion">
+            Introduce las características de una fruta que el
+            modelo todavía no conoce. El algoritmo comparará
+            sus características con los ejemplos aprendidos.
+        </p>
+
+        <div class="datos">
+            <div class="dato">
+                <label for="peso">Peso en gramos</label>
+                <input type="number" id="peso"
+                       value="160" min="50" max="300">
+            </div>
+
+            <div class="dato">
+                <label for="color">Color</label>
+                <select id="color">
+                    <option value="0">Rojo</option>
+                    <option value="1">Naranja</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="predecir()">
+            Realizar predicción
+        </button>
+
+        <div class="resultado" id="resultado">
+            <div class="fruta">🍎 🍊</div>
+            <p>Esperando una fruta para analizar...</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>3. ¿Cómo funciona el algoritmo?</h2>
+
+        <div class="paso">
+            <strong>Paso 1. Entrenamiento:</strong>
+            el sistema recibe ejemplos de manzanas y naranjas.
+        </div>
+
+        <div class="paso">
+            <strong>Paso 2. Comparación:</strong>
+            calcula qué ejemplos conocidos son más parecidos
+            a la nueva fruta.
+        </div>
+
+        <div class="paso">
+            <strong>Paso 3. Predicción:</strong>
+            identifica las tres frutas más cercanas y selecciona
+            la clasificación que más se repite.
+        </div>
+
+        <div class="paso">
+            <strong>Paso 4. Resultado:</strong>
+            presenta la fruta que el modelo considera más probable.
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>4. Relación con la inteligencia artificial</h2>
+
+        <p class="explicacion">
+            Este ejemplo representa el aprendizaje automático
+            supervisado. A diferencia de un programa basado
+            únicamente en reglas escritas manualmente, el modelo
+            utiliza ejemplos previamente clasificados para
+            encontrar similitudes y generar una predicción.
+        </p>
+
+        <p class="explicacion">
+            En aplicaciones reales, los modelos pueden analizar
+            miles o millones de registros y utilizar muchas más
+            características para resolver problemas complejos.
+        </p>
+    </section>
+
+    <footer>
+        Proyecto académico - SENA<br>
+        Evidencia GA8-220501096-AA2-EV04
+    </footer>
+
+</div>
+
+<script>
+
+    // Datos utilizados para entrenar el modelo.
+    // Color: 0 = rojo, 1 = naranja.
+
+    const datosEntrenamiento = [
+        { peso: 150, color: 0, fruta: "Manzana" },
+        { peso: 170, color: 0, fruta: "Manzana" },
+        { peso: 140, color: 0, fruta: "Manzana" },
+        { peso: 180, color: 0, fruta: "Manzana" },
+        { peso: 160, color: 1, fruta: "Naranja" },
+        { peso: 180, color: 1, fruta: "Naranja" },
+        { peso: 190, color: 1, fruta: "Naranja" },
+        { peso: 170, color: 1, fruta: "Naranja" }
+    ];
+
+    let modeloEntrenado = false;
+
+    // Mostrar los datos de entrenamiento.
+
+    function mostrarDatos() {
+
+        const tabla = document.getElementById("tablaDatos");
+
+        tabla.innerHTML = "";
+
+        datosEntrenamiento.forEach(dato => {
+
+            const fila = document.createElement("tr");
+
+            fila.innerHTML = `
+                <td>${dato.fruta === "Manzana" ? "🍎" : "🍊"}</td>
+                <td>${dato.peso} g</td>
+                <td>${dato.color === 0 ? "Rojo" : "Naranja"}</td>
+                <td>${dato.fruta}</td>
+            `;
+
+            tabla.appendChild(fila);
+        });
+    }
+
+    // Entrenar el modelo.
+
+    function entrenarModelo() {
+
+        modeloEntrenado = true;
+
+        document.getElementById("estadoModelo").innerHTML =
+            "✅ Modelo entrenado correctamente. Se analizaron " +
+            datosEntrenamiento.length +
+            " ejemplos de frutas.";
+
+    }
+
+    // Algoritmo KNN: calcula la distancia entre una fruta
+    // nueva y los ejemplos de entrenamiento.
+
+    function predecir() {
+
+        if (!modeloEntrenado) {
+
+            alert("Primero debes entrenar el modelo.");
+
+            return;
+        }
+
+        const peso = Number(document.getElementById("peso").value);
+
+        const color = Number(document.getElementById("color").value);
+
+        if (!Number.isFinite(peso) || peso < 50 || peso > 300) {
+
+            alert("Introduce un peso entre 50 y 300 gramos.");
+
+            return;
+        }
+
+        // Normalizamos el peso para equilibrar las variables.
+
+        const distancias = datosEntrenamiento.map(dato => {
+
+            const diferenciaPeso = (peso - dato.peso) / 100;
+
+            const diferenciaColor = color - dato.color;
+
+            const distancia = Math.sqrt(
+                diferenciaPeso ** 2 +
+                diferenciaColor ** 2
+            );
+
+            return {
+                fruta: dato.fruta,
+                distancia: distancia
+            };
+
+        });
+
+        // Ordenamos por similitud.
+
+        distancias.sort((a, b) => a.distancia - b.distancia);
+
+        // Seleccionamos los tres vecinos más cercanos.
+
+        const vecinos = distancias.slice(0, 3);
+
+        let manzanas = 0;
+        let naranjas = 0;
+
+        vecinos.forEach(vecino => {
+
+            if (vecino.fruta === "Manzana") {
+                manzanas++;
+            } else {
+                naranjas++;
+            }
+
+        });
+
+        const prediccion =
+            manzanas > naranjas ? "Manzana" : "Naranja";
+
+        const emoji = prediccion === "Manzana" ? "🍎" : "🍊";
+
+        const resultado = document.getElementById("resultado");
+
+        resultado.innerHTML = `
+            <div class="fruta">${emoji}</div>
+
+            <p>El modelo predice:</p>
+
+            <div class="destacado">${prediccion}</div>
+
+            <p>
+                Coincidencias entre los 3 vecinos:
+                ${manzanas} manzanas y ${naranjas} naranjas.
+            </p>
+
+            <h3>Ejemplos más cercanos</h3>
+
+            ${vecinos.map((v, i) => `
+                <p>
+                    ${i + 1}. ${v.fruta}
+                    - Distancia: ${v.distancia.toFixed(3)}
+                </p>
+            `).join("")}
+        `;
+    }
+
+    mostrarDatos();
+
+</script>
+
+</body>
+</html>
