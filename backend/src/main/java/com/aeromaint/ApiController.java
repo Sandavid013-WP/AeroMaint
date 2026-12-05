@@ -1,6 +1,6 @@
 package com.aeromaint;
 import org.springframework.web.bind.annotation.*;import org.springframework.http.*;import jakarta.validation.Valid;import java.util.*;
-@RestController @RequestMapping("/api") @CrossOrigin(origins="http://localhost:5173")
+@RestController @RequestMapping("/api") @CrossOrigin(origins={"http://localhost:5173","https://aeromaint-web.onrender.com"})
 public class ApiController {
  private final AeronaveRepo a;private final TecnicoRepo t;private final OrdenRepo o;private final ComponenteRepo c;private final MantenimientoRepo m;
  public ApiController(AeronaveRepo a,TecnicoRepo t,OrdenRepo o,ComponenteRepo c,MantenimientoRepo m){this.a=a;this.t=t;this.o=o;this.c=c;this.m=m;}
