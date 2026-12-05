@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 
-const API = 'http://localhost:8080/api';
+const API = 'https://aeromaint-api.onrender.com/api';
 
 const FORM_INICIAL = {
   matricula: '',
